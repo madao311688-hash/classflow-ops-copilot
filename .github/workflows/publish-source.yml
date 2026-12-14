@@ -9,21 +9,18 @@ permissions:
 
 jobs:
   materialize:
-    if: ${{ hashFiles('classflow-ops-copilot-source.zip') != '' }}
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
         with:
           fetch-depth: 0
-      - name: Expand source bundle
+      - name: Materialize and verify source bundle
+        if: ${{ hashFiles('classflow-ops-copilot-source.zip') != '' }}
         run: |
           unzip -o classflow-ops-copilot-source.zip -d .
+          npm test
           rm classflow-ops-copilot-source.zip
           rm .github/workflows/publish-source.yml
-      - name: Verify tests
-        run: npm test
-      - name: Commit materialized source
-        run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -A
