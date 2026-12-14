@@ -1,0 +1,32 @@
+name: publish-source
+
+on:
+  push:
+    branches: [main]
+
+permissions:
+  contents: write
+
+jobs:
+  materialize:
+    if: ${{ hashFiles('classflow-ops-copilot-source.zip') != '' }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Expand source bundle
+        run: |
+          unzip -o classflow-ops-copilot-source.zip -d .
+          rm classflow-ops-copilot-source.zip
+          rm .github/workflows/publish-source.yml
+      - name: Verify tests
+        run: npm test
+      - name: Commit materialized source
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m "chore: materialize verified source files"
+          git push
