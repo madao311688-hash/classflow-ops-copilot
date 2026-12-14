@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="面向培训机构教务的智能运营助手个人原型：排课冲突检查、约课查询、课后反馈与星级统计。"
+    />
+    <title>ClassFlow · 教务智能运营助手</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <div class="noise" aria-hidden="true"></div>
+    <header class="topbar">
+      <a class="brand" href="/" aria-label="ClassFlow 首页">
+        <span class="brand-mark">CF</span>
+        <span>
+          <strong>ClassFlow</strong>
+          <small>教务智能运营助手</small>
+        </span>
+      </a>
+      <span class="prototype-badge">个人原型 · 可运行 Demo</span>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div>
+          <p class="eyebrow">TRAINING OPS COPILOT</p>
+          <h1>把重复沟通，变成可验证的自动流程。</h1>
+          <p class="hero-copy">
+            面向教务、教师和管理员，用一条自然语言指令完成排课检查、约课查询、
+            课后反馈生成与教学服务数据汇总。
+          </p>
+        </div>
+        <div class="hero-note">
+          <span>演示环境</span>
+          <strong>4 位学员 · 3 位教师 · 4 个课次</strong>
+          <small>数据为虚构演示数据，不包含真实学员信息。</small>
+        </div>
+      </section>
+
+      <section class="metric-grid" id="metrics" aria-label="运营指标">
+        <article class="metric-card skeleton"></article>
+        <article class="metric-card skeleton"></article>
+        <article class="metric-card skeleton"></article>
+        <article class="metric-card skeleton"></article>
+      </section>
+
+      <section class="workspace-grid">
+        <article class="panel command-panel">
+          <div class="panel-heading">
+            <div>
+              <p class="eyebrow">NATURAL LANGUAGE ENTRY</p>
+              <h2>先告诉我你要解决什么</h2>
+            </div>
+            <span class="live-dot">工具可调用</span>
+          </div>
+          <form id="agent-form" class="agent-form">
+            <label for="agent-input">教务指令</label>
+            <textarea
+              id="agent-input"
+              rows="4"
+              placeholder="例如：把林老师 12月15日 18:00 的数学课调到 19:00"
+              required
+            ></textarea>
+            <div class="prompt-row" aria-label="示例指令">
+              <button type="button" class="prompt-chip" data-prompt="把林老师 12月15日 18:00 的数学课调到 19:00">检查调课冲突</button>
+              <button type="button" class="prompt-chip" data-prompt="查询张同学的约课记录">查询约课</button>
+              <button type="button" class="prompt-chip" data-prompt="统计最近学员反馈星级">查看反馈统计</button>
+            </div>
+            <button class="primary-button" type="submit">
+              <span>运行助手</span>
+              <span aria-hidden="true">↗</span>
+            </button>
+          </form>
+          <div class="agent-result" id="agent-result" aria-live="polite">
+            <p class="empty-state">选择示例或输入指令，助手会展示执行步骤与验证结果。</p>
+          </div>
+        </article>
+
+        <article class="panel schedule-panel">
+          <div class="panel-heading">
+            <div>
+              <p class="eyebrow">SCHEDULE CONTROL</p>
+              <h2>调课可行性检查</h2>
+            </div>
+            <span class="status-pill">规则引擎</span>
+          </div>
+          <form id="schedule-form" class="compact-form">
+            <label>
+              待调整课次
+              <select id="schedule-select" required></select>
+            </label>
+            <div class="time-fields">
+              <label>
+                新开始时间
+                <input id="schedule-start" type="time" value="19:00" required />
+              </label>
+              <label>
+                新结束时间
+                <input id="schedule-end" type="time" value="20:00" required />
+              </label>
+            </div>
+            <button class="secondary-button" type="submit">检查教师与教室冲突</button>
+          </form>
+          <div id="schedule-result" class="compact-result">请选择课次并执行检查。</div>
+        </article>
+      </section>
+
+      <section class="detail-grid">
+        <article class="panel bookings-panel">
+          <div class="panel-heading">
+            <div>
+              <p class="eyebrow">BOOKINGS</p>
+              <h2>约课状态</h2>
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>学员</th>
+                  <th>课程</th>
+                  <th>时间</th>
+                  <th>状态</th>
+                </tr>
+              </thead>
+              <tbody id="booking-body"></tbody>
+            </table>
+          </div>
+        </article>
+
+        <article class="panel feedback-panel">
+          <div class="panel-heading">
+            <div>
+              <p class="eyebrow">FEEDBACK COPILOT</p>
+              <h2>课后反馈草稿</h2>
+            </div>
+            <span class="status-pill warm">需人工复核</span>
+          </div>
+          <form id="feedback-form" class="compact-form">
+            <div class="time-fields">
+              <label>
+                学员
+                <select id="feedback-student" required></select>
+              </label>
+              <label>
+                星级
+                <select id="feedback-rating" required>
+                  <option value="5">5 星</option>
+                  <option value="4">4 星</option>
+                  <option value="3">3 星</option>
+                  <option value="2">2 星</option>
+                  <option value="1">1 星</option>
+                </select>
+              </label>
+            </div>
+            <label>
+              课程名称
+              <input id="feedback-course" value="初二数学强化" required />
+            </label>
+            <label>
+              观察关键词（逗号分隔）
+              <input id="feedback-keywords" value="计算准确率,主动提问" />
+            </label>
+            <button class="secondary-button" type="submit">生成反馈草稿</button>
+          </form>
+          <div id="feedback-result" class="feedback-draft">草稿将显示在这里。</div>
+        </article>
+      </section>
+
+      <section class="panel stats-panel">
+        <div class="panel-heading">
+          <div>
+            <p class="eyebrow">SERVICE SIGNALS</p>
+            <h2>星级反馈分布</h2>
+          </div>
+          <strong id="stats-average" class="large-number">—</strong>
+        </div>
+        <div id="rating-bars" class="rating-bars"></div>
+      </section>
+    </main>
+
+    <footer>
+      <p>ClassFlow Ops Copilot · FDE 作品集原型</p>
+      <p>前端 + Node API + 规则型 Agent 编排 + 自动化测试</p>
+    </footer>
+    <script type="module" src="/app.js"></script>
+  </body>
+</html>

@@ -1,0 +1,11 @@
+services:
+  - type: web
+    name: classflow-ops-copilot
+    runtime: node
+    plan: free
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /api/overview
+    envVars:
+      - key: NODE_VERSION
+        value: 22

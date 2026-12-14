@@ -1,0 +1,30 @@
+<svg width="1200" height="620" viewBox="0 0 1200 620" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect width="1200" height="620" rx="32" fill="#F5F1E8"/>
+  <text x="64" y="82" fill="#142B2B" font-family="Georgia, serif" font-size="38">ClassFlow Ops Copilot</text>
+  <text x="64" y="118" fill="#697D79" font-family="Segoe UI, sans-serif" font-size="17">单页前端 · Node API · 可审计的 Agent 工具调用</text>
+
+  <rect x="64" y="176" width="300" height="154" rx="22" fill="#FFFDF7" stroke="#D6D2C8"/>
+  <text x="92" y="216" fill="#0F6B5F" font-family="Segoe UI, sans-serif" font-size="13" font-weight="700">01 / 输入层</text>
+  <text x="92" y="253" fill="#142B2B" font-family="Segoe UI, sans-serif" font-size="21" font-weight="700">自然语言指令</text>
+  <text x="92" y="285" fill="#697D79" font-family="Segoe UI, sans-serif" font-size="15">教务表单 + 快捷示例</text>
+
+  <rect x="450" y="176" width="300" height="154" rx="22" fill="#142B2B"/>
+  <text x="478" y="216" fill="#F3C969" font-family="Segoe UI, sans-serif" font-size="13" font-weight="700">02 / 编排层</text>
+  <text x="478" y="253" fill="#FFFFFF" font-family="Segoe UI, sans-serif" font-size="21" font-weight="700">意图识别与路由</text>
+  <text x="478" y="285" fill="#B9C9C5" font-family="Segoe UI, sans-serif" font-size="15">明确步骤，可追踪执行链</text>
+
+  <rect x="836" y="176" width="300" height="154" rx="22" fill="#DCEFE9" stroke="#0F6B5F"/>
+  <text x="864" y="216" fill="#0F6B5F" font-family="Segoe UI, sans-serif" font-size="13" font-weight="700">03 / 工具层</text>
+  <text x="864" y="253" fill="#142B2B" font-family="Segoe UI, sans-serif" font-size="21" font-weight="700">业务规则与 API</text>
+  <text x="864" y="285" fill="#697D79" font-family="Segoe UI, sans-serif" font-size="15">排课 · 约课 · 反馈 · 统计</text>
+
+  <path d="M364 253H450" stroke="#DF7040" stroke-width="3"/>
+  <path d="M438 243L450 253L438 263" stroke="#DF7040" stroke-width="3"/>
+  <path d="M750 253H836" stroke="#DF7040" stroke-width="3"/>
+  <path d="M824 243L836 253L824 263" stroke="#DF7040" stroke-width="3"/>
+
+  <rect x="64" y="394" width="1072" height="148" rx="22" fill="#FFFDF7" stroke="#D6D2C8"/>
+  <text x="92" y="432" fill="#0F6B5F" font-family="Segoe UI, sans-serif" font-size="13" font-weight="700">可验证结果</text>
+  <text x="92" y="475" fill="#142B2B" font-family="Segoe UI, sans-serif" font-size="22" font-weight="700">冲突列表 + 替代时段 + 约课状态 + 反馈草稿 + 星级分布</text>
+  <text x="92" y="509" fill="#697D79" font-family="Segoe UI, sans-serif" font-size="15">单元测试覆盖边界冲突、资源冲突、查询过滤、反馈生成和自然语言路由。</text>
+</svg>

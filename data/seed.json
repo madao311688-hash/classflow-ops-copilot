@@ -1,0 +1,136 @@
+{
+  "organization": {
+    "name": "启航学习中心",
+    "timezone": "Asia/Shanghai"
+  },
+  "teachers": [
+    { "id": "T001", "name": "林老师", "subject": "数学" },
+    { "id": "T002", "name": "周老师", "subject": "英语" },
+    { "id": "T003", "name": "陈老师", "subject": "物理" }
+  ],
+  "rooms": [
+    { "id": "R101", "name": "主楼 101", "capacity": 24 },
+    { "id": "R203", "name": "主楼 203", "capacity": 16 },
+    { "id": "LAB01", "name": "物理实验室", "capacity": 20 }
+  ],
+  "courses": [
+    { "id": "C001", "name": "初二数学强化", "teacherId": "T001", "roomId": "R101" },
+    { "id": "C002", "name": "初三英语冲刺", "teacherId": "T002", "roomId": "R203" },
+    { "id": "C003", "name": "物理实验专题", "teacherId": "T003", "roomId": "LAB01" }
+  ],
+  "students": [
+    { "id": "S001", "name": "张同学", "grade": "初二", "phone": "13800000001" },
+    { "id": "S002", "name": "李同学", "grade": "初三", "phone": "13800000002" },
+    { "id": "S003", "name": "王同学", "grade": "初二", "phone": "13800000003" },
+    { "id": "S004", "name": "赵同学", "grade": "初三", "phone": "13800000004" }
+  ],
+  "schedules": [
+    {
+      "id": "SCH-001",
+      "courseId": "C001",
+      "teacherId": "T001",
+      "roomId": "R101",
+      "date": "2026-12-15",
+      "startTime": "18:00",
+      "endTime": "19:00",
+      "studentIds": ["S001", "S003"]
+    },
+    {
+      "id": "SCH-002",
+      "courseId": "C002",
+      "teacherId": "T002",
+      "roomId": "R203",
+      "date": "2026-12-15",
+      "startTime": "18:00",
+      "endTime": "19:00",
+      "studentIds": ["S002", "S004"]
+    },
+    {
+      "id": "SCH-003",
+      "courseId": "C001",
+      "teacherId": "T001",
+      "roomId": "R101",
+      "date": "2026-12-15",
+      "startTime": "19:30",
+      "endTime": "20:30",
+      "studentIds": ["S001", "S003"]
+    },
+    {
+      "id": "SCH-004",
+      "courseId": "C003",
+      "teacherId": "T003",
+      "roomId": "LAB01",
+      "date": "2026-12-16",
+      "startTime": "18:00",
+      "endTime": "19:30",
+      "studentIds": ["S002", "S003"]
+    }
+  ],
+  "bookings": [
+    {
+      "id": "BK-001",
+      "studentId": "S001",
+      "scheduleId": "SCH-001",
+      "status": "confirmed",
+      "createdAt": "2026-12-12T09:15:00+08:00"
+    },
+    {
+      "id": "BK-002",
+      "studentId": "S002",
+      "scheduleId": "SCH-002",
+      "status": "confirmed",
+      "createdAt": "2026-12-12T10:20:00+08:00"
+    },
+    {
+      "id": "BK-003",
+      "studentId": "S003",
+      "scheduleId": "SCH-004",
+      "status": "rescheduled",
+      "createdAt": "2026-12-13T14:05:00+08:00"
+    },
+    {
+      "id": "BK-004",
+      "studentId": "S004",
+      "scheduleId": "SCH-002",
+      "status": "pending",
+      "createdAt": "2026-12-13T16:40:00+08:00"
+    }
+  ],
+  "feedbacks": [
+    {
+      "id": "FB-001",
+      "studentId": "S001",
+      "courseId": "C001",
+      "rating": 5,
+      "createdAt": "2026-12-10T20:10:00+08:00"
+    },
+    {
+      "id": "FB-002",
+      "studentId": "S002",
+      "courseId": "C002",
+      "rating": 4,
+      "createdAt": "2026-12-10T20:45:00+08:00"
+    },
+    {
+      "id": "FB-003",
+      "studentId": "S003",
+      "courseId": "C001",
+      "rating": 4,
+      "createdAt": "2026-12-11T19:20:00+08:00"
+    },
+    {
+      "id": "FB-004",
+      "studentId": "S004",
+      "courseId": "C002",
+      "rating": 5,
+      "createdAt": "2026-12-12T21:00:00+08:00"
+    },
+    {
+      "id": "FB-005",
+      "studentId": "S002",
+      "courseId": "C003",
+      "rating": 4,
+      "createdAt": "2026-12-13T18:40:00+08:00"
+    }
+  ]
+}

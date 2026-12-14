@@ -1,0 +1,15 @@
+{
+  "name": "classflow-ops-copilot",
+  "version": "1.0.0",
+  "private": true,
+  "description": "面向培训机构教务的智能运营助手原型",
+  "type": "module",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js",
+    "test": "node --test"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
